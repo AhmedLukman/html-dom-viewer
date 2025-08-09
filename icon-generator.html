@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .icon-container { display: flex; gap: 20px; margin: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Extension Icon Generator</h2>
+    <div class="icon-container">
+        <canvas id="canvas16" width="16" height="16"></canvas>
+        <canvas id="canvas48" width="48" height="48"></canvas>
+        <canvas id="canvas128" width="128" height="128"></canvas>
+    </div>
+    
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#4CAF50';
+            ctx.fillRect(0, 0, size, size);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = size/16;
+            ctx.strokeRect(0, 0, size, size);
+            
+            // Tree nodes
+            ctx.fillStyle = 'white';
+            const nodeSize = size/8;
+            const spacing = size/16;
+            
+            // Root node
+            ctx.fillRect(size/2 - nodeSize/2, spacing, nodeSize, nodeSize/1.5);
+            
+            // Level 2 nodes
+            ctx.fillRect(size/4 - nodeSize/2, size/3, nodeSize/1.5, nodeSize/1.5);
+            ctx.fillRect(3*size/4 - nodeSize/2, size/3, nodeSize/1.5, nodeSize/1.5);
+            
+            // Level 3 nodes
+            ctx.fillRect(size/6, 2*size/3, nodeSize/2, nodeSize/2);
+            ctx.fillRect(size/3, 2*size/3, nodeSize/2, nodeSize/2);
+            ctx.fillRect(2*size/3, 2*size/3, nodeSize/2, nodeSize/2);
+            ctx.fillRect(5*size/6, 2*size/3, nodeSize/2, nodeSize/2);
+            
+            // Connection lines
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size/32;
+            ctx.beginPath();
+            // Vertical lines
+            ctx.moveTo(size/2, spacing + nodeSize/1.5);
+            ctx.lineTo(size/2, size/3);
+            ctx.moveTo(size/4, size/3 + nodeSize/1.5);
+            ctx.lineTo(size/4, 2*size/3);
+            ctx.moveTo(3*size/4, size/3 + nodeSize/1.5);
+            ctx.lineTo(3*size/4, 2*size/3);
+            
+            // Horizontal lines
+            ctx.moveTo(size/4, size/3);
+            ctx.lineTo(3*size/4, size/3);
+            ctx.moveTo(size/6 + nodeSize/4, 2*size/3);
+            ctx.lineTo(size/3 + nodeSize/4, 2*size/3);
+            ctx.moveTo(2*size/3 + nodeSize/4, 2*size/3);
+            ctx.lineTo(5*size/6 + nodeSize/4, 2*size/3);
+            
+            ctx.stroke();
+        }
+        
+        // Draw icons
+        drawIcon(document.getElementById('canvas16'), 16);
+        drawIcon(document.getElementById('canvas48'), 48);
+        drawIcon(document.getElementById('canvas128'), 128);
+        
+        // Add download functionality
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        document.getElementById('canvas16').onclick = () => downloadCanvas(document.getElementById('canvas16'), 'icon16.png');
+        document.getElementById('canvas48').onclick = () => downloadCanvas(document.getElementById('canvas48'), 'icon48.png');
+        document.getElementById('canvas128').onclick = () => downloadCanvas(document.getElementById('canvas128'), 'icon128.png');
+        
+        console.log('Click on any canvas to download the icon');
+    </script>
+</body>
+</html>
