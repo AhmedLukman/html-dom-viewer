@@ -4,13 +4,13 @@
 
 ### Features
 
-- Hierarchical DOM tree visualization
-- Square node design with L-shaped connectors
-- Color-coded HTML elements
+- Hierarchical DOM tree visualization with vertical layout
+- Square node design with L-shaped connectors (horizontal tick centered on node)
+- Color-coded HTML tags; tag name only (no attributes)
 - Body elements only (excludes head)
-- Clean vertical layout showing element order
-- Interactive node details
-- Responsive design
+- HTML-only filtering (excludes non-HTML like SVG/MathML and <script>)
+- Expand/collapse controls (▼/▲) per node; nodes are non-clickable
+- Responsive design with horizontal scroll inside the white tree card
 
 ### Installation
 
@@ -44,5 +44,9 @@
 - activeTab: Access current page content
 - tabs: Create new tabs for viewer
 - scripting: Extract DOM structure
+
+### Notes
+
+- If the icon doesn't update after changes, remove and re-load the extension in `chrome://extensions` (Chrome caches icons).
 
 For detailed documentation, see README.md

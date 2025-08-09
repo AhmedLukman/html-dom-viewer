@@ -1,17 +1,19 @@
 # HTML DOM Tree Viewer Extension
 
-A Chrome browser extension that visualizes the HTML DOM structure of any website in a hierarchical tree format with square nodes and L-shaped connectors.
+A Chrome extension to visualize any site's HTML DOM as a clean, hierarchical tree with square nodes and L‑shaped connectors.
 
 ## Features
 
-- 🌳 **Hierarchical Tree View**: Displays DOM elements in a vertical tree structure
-- 📦 **Square Node Design**: Each HTML element is represented as a styled square box
-- 🔗 **L-shaped Connectors**: Clean vertical-then-horizontal lines connecting parent and child elements
-- 🎯 **Body Elements Only**: Focuses only on body content, ignoring head elements
-- 🏷️ **Element Names Only**: Shows only tag names (div, span, p, etc.) without attributes
-- 🎨 **Color-coded Elements**: Different element types have distinct colors for easy identification
-- 📱 **Responsive Design**: Works on different screen sizes
-- ⚡ **One-click Access**: Simple popup interface to generate DOM tree
+- 🌳 **Hierarchical Tree View**: Vertical tree that preserves element order
+- 📦 **Square Node Design**: Each element is a clean, color-coded box (tag name only)
+- 🔗 **L‑shaped Connectors**: Vertical trunk + horizontal tick centered on each node
+- 🧭 **HTML‑only filtering**: Ignores non‑HTML namespaces (e.g., SVG/MathML) and `<script>`
+- 🧩 **Body Elements Only**: Renders elements inside `<body>`
+- 🔽 **Expand/Collapse**: Per‑node toggles (▼/▲) to show or hide subtrees
+- 🧭 **Header with Source**: Shows page title and a clickable URL
+- ↔️ **Card‑only Scrolling**: Horizontal scroll within the white tree card when wide
+- 🎨 **Blue Popup Theme + New Icon**: Modern popup and refreshed icon to match the tool
+- ⚡ **One‑click Access**: Open the tree from any page
 
 ## Installation
 
@@ -26,7 +28,7 @@ A Chrome browser extension that visualizes the HTML DOM structure of any website
 1. **Visit any website** you want to analyze
 2. **Click the extension icon** in the toolbar
 3. **Click "View DOM Tree"** in the popup
-4. **New tab opens** with the DOM tree visualization
+4. **New tab opens** with the DOM tree visualization (title + URL in the header)
 
 ## Tree Structure Features
 
@@ -47,11 +49,11 @@ A Chrome browser extension that visualizes the HTML DOM structure of any website
   - Forms (`form`, `input`, `button`, etc.): Red gradient
   - Other elements: Green gradient (default)
 
-### Interactive Features
+### Interaction
 
-- **Click any node** to see element details (tag name, depth level, children count)
-- **Hover effects** for better visual feedback
-- **Responsive design** that adapts to screen size
+- **Expand/Collapse** child branches with per‑node toggles (▼/▲)
+- **Non‑clickable nodes** by design (no attribute/details modal)
+- **Responsive layout** with horizontal scroll inside the white tree card when needed
 
 ## File Structure
 
@@ -65,6 +67,7 @@ html-dom-viewer/
 ├── viewer.html           # DOM tree viewer page
 ├── viewer.css            # Styling for the tree visualization
 ├── viewer.js             # Tree rendering and interaction logic
+├── icon.svg              # Extension icon (blue theme, DOM nodes + connectors)
 └── README.md            # This file
 ```
 
@@ -74,15 +77,16 @@ html-dom-viewer/
 
 - Uses Chrome's scripting API to extract DOM structure from the active tab
 - Processes only elements within the `<body>` tag
+- Filters to HTML namespace only; excludes `<script>` and non‑HTML (e.g., SVG/MathML)
 - Builds a hierarchical data structure preserving parent-child relationships
 - Maintains element order for accurate representation
 
 ### Tree Rendering
 
-- CSS-based tree structure with proper indentation
-- L-shaped connectors using CSS pseudo-elements (::before, ::after)
-- Responsive design that works on mobile and desktop
-- Smooth animations and hover effects
+- CSS‑based tree structure with indentation via nested containers
+- L‑shaped connectors using CSS pseudo‑elements; horizontal tick centered on node
+- Horizontal overflow handled inside the white tree card only
+- Smooth, readable visuals with color‑coded tags
 
 ### Browser Compatibility
 
@@ -109,13 +113,14 @@ To modify or extend the extension:
 
 - **Extension not working**: Check that developer mode is enabled
 - **No tree displayed**: Ensure the website has loaded completely
-- **Missing elements**: Some dynamic content may not be captured immediately
+- **Missing elements**: Non‑HTML elements (e.g., SVG) and `<script>` are intentionally excluded
 - **Permission errors**: Make sure the extension has required permissions
+- **Icon didn’t update**: Remove and re‑load the extension in `chrome://extensions` (Chrome caches icons)
 
 ## Future Enhancements
 
 - Add search functionality to find specific elements
-- Include element attributes as optional details
+- Optional element attributes/details on demand
 - Export tree structure as image or text
 - Add filtering options for specific element types
 - Implement real-time DOM updates
