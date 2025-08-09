@@ -10,8 +10,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 function displaySourceInfo(url, title) {
-  const sourceUrlElement = document.getElementById("sourceUrl");
-  sourceUrlElement.textContent = `Source: ${title || url}`;
+  const titleEl = document.getElementById("sourceTitle");
+  const linkEl = document.getElementById("sourceLink");
+  if (titleEl) titleEl.textContent = title || url || "Untitled";
+  if (linkEl) {
+    linkEl.textContent = url || "";
+    linkEl.href = url || "#";
+  }
 }
 
 function renderDOMTree(data) {

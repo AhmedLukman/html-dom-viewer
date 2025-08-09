@@ -34,6 +34,9 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
 
 // Function to extract DOM structure (injected into the page)
 function extractDOMStructure() {
+  const HTML_NS = "http://www.w3.org/1999/xhtml";
+  const EXCLUDED_TAGS = new Set(["script"]);
+
   function buildDOMTree(element, depth = 0) {
     const node = {
       tagName: element.tagName.toLowerCase(),
@@ -44,7 +47,11 @@ function extractDOMStructure() {
     // Only process children if this is the body element or a child of body
     if (element.tagName.toLowerCase() === "body" || element.closest("body")) {
       for (let child of element.children) {
-        if (child.nodeType === Node.ELEMENT_NODE) {
+        if (
+          child.nodeType === Node.ELEMENT_NODE &&
+          child.namespaceURI === HTML_NS &&
+          !EXCLUDED_TAGS.has(child.tagName.toLowerCase())
+        ) {
           node.children.push(buildDOMTree(child, depth + 1));
         }
       }

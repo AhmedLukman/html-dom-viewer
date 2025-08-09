@@ -33,6 +33,11 @@ body {
   word-break: break-all;
 }
 
+.source-info a#sourceLink {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .container {
   padding: 40px 20px;
   max-width: 1400px;
