@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Tree Viewer</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>HTML DOM Tree Viewer</h1>
+      <div id="sourceInfo" class="source-info">
+        <span id="sourceUrl"></span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="domTree" class="dom-tree"></div>
+    </div>
+
+    <div class="legend">
+      <h3>Legend:</h3>
+      <div class="legend-item">
+        <div class="node-example"></div>
+        <span>HTML Element</span>
+      </div>
+      <div class="legend-item">
+        <div class="connector-example"></div>
+        <span>Parent-Child Connection</span>
+      </div>
+    </div>
+
+    <script src="viewer.js"></script>
+  </body>
+</html>

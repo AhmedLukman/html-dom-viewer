@@ -1,19 +1,31 @@
 {
   "manifest_version": 3,
-  "name": "HTML DOM to SVG Tree",
-  "version": "1.0.0",
-  "description": "Download an SVG tree of the current page's BODY DOM. Nodes are square boxes labeled by tag name.",
-  "permissions": [
-  "activeTab",
-  "tabs",
-    "scripting",
-    "downloads"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
+  "name": "HTML DOM Tree Viewer",
+  "version": "1.0",
+  "description": "Visualize the HTML DOM structure of any website in a hierarchical tree format",
+  "permissions": ["activeTab", "tabs", "scripting"],
   "action": {
-    "default_title": "Download BODY DOM as SVG",
-    "default_popup": "popup.html"
-  }
+    "default_popup": "popup.html",
+    "default_title": "View DOM Tree"
+  },
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["viewer.html", "viewer.css", "viewer.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

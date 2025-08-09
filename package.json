@@ -1,0 +1,23 @@
+{
+  "name": "html-dom-viewer",
+  "version": "1.0.0",
+  "description": "Chrome extension for visualizing HTML DOM structure in a hierarchical tree format",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'Extension ready for loading'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "dom-viewer",
+    "html-tree",
+    "web-development",
+    "dom-visualization"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/html-dom-viewer.git"
+  }
+}
