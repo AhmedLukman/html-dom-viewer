@@ -29,8 +29,11 @@ function renderDOMTree(data) {
   }
 
   treeContainer.innerHTML = "";
+  const inner = document.createElement("div");
+  inner.className = "dom-tree-inner";
   const treeElement = createTreeNode(data);
-  treeContainer.appendChild(treeElement);
+  inner.appendChild(treeElement);
+  treeContainer.appendChild(inner);
 }
 
 function createTreeNode(nodeData) {

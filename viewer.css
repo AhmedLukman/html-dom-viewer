@@ -40,9 +40,8 @@ body {
 
 .container {
   padding: 40px 20px;
-  max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
-  overflow-x: auto;
 }
 
 .dom-tree {
@@ -52,6 +51,16 @@ body {
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   min-height: 400px;
+  /* Make only the white card scroll horizontally when content overflows */
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dom-tree-inner {
+  width: max-content;
+  display: inline-block;
 }
 
 .tree-node {
@@ -201,55 +210,7 @@ body {
   background-color: #f5f5f5;
 }
 
-.legend {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  max-width: 300px;
-}
-
-.legend h3 {
-  margin-bottom: 15px;
-  color: #333;
-  font-size: 16px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.node-example {
-  width: 40px;
-  height: 25px;
-  background: linear-gradient(135deg, #4caf50, #45a049);
-  border-radius: 4px;
-  margin-right: 10px;
-  border: 2px solid #388e3c;
-}
-
-.connector-example {
-  width: 20px;
-  height: 2px;
-  background-color: #666;
-  margin-right: 20px;
-  position: relative;
-}
-
-.connector-example::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -8px;
-  width: 2px;
-  height: 18px;
-  background-color: #666;
-}
+/* legend removed */
 
 /* Responsive design */
 @media (max-width: 768px) {
